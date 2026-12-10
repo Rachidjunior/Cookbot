@@ -20,3 +20,9 @@ logs/
 # Fichiers OS et éditeur
 .vscode/
 .DS_Store
+
+# Simulation pipeline
+.venv/
+outputs/
+third_party/
+*.egg-info/

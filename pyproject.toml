@@ -1,0 +1,19 @@
+[project]
+name = "cookbot"
+version = "0.1.0"
+description = "Simulation and teleoperation pipeline for cooking gestures (xArm7, MuJoCo, LeRobot)"
+requires-python = ">=3.12"
+
+# Direct dependencies, pinned. The full resolved environment is in
+# requirements-lock.txt (generated with `pip freeze`).
+#
+# Note: this is LeRobot's `hilserl` extra WITHOUT `placo-dep`. placo is
+# only used for real-robot kinematics and has no Windows wheels.
+dependencies = [
+    "lerobot[dataset,transformers-dep,grpcio-dep]==0.7.0",
+    "gym-hil==0.1.14",
+    "mujoco==3.8.1",
+]
+
+[tool.setuptools]
+packages = []
