@@ -50,6 +50,12 @@ CookBot/
 3. **Installer les dépendances (À venir) :**
    *Un fichier `requirements.txt` ou `pyproject.toml` sera ajouté prochainement pour installer l'environnement de simulation et la stack LeRobot.*
 
+## Installation et utilisation de la chaîne de simulation
+
+- Installation et commandes : [docs/installation.md](docs/installation.md)
+- Journal de bord (ce qui a été fait, étape par étape) : [docs/journal.md](docs/journal.md)
+- Décisions techniques : [docs/decisions.md](docs/decisions.md)
+
 ## Contribution
 
 Si vous êtes collaborateur sur ce projet :
