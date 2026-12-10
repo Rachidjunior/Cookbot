@@ -1,0 +1,17 @@
+{
+  "env": {
+    "name": "gym_hil",
+    "task": "PandaPickCubeKeyboardLong-v0",
+    "fps": 10
+  },
+  "dataset": {
+    "repo_id": "cookbot/panda_pick_cube",
+    "root": "data/panda_pick_cube",
+    "task": "pick up the cube",
+    "num_episodes_to_record": 5,
+    "replay_episode": null,
+    "push_to_hub": false
+  },
+  "mode": "record",
+  "device": "cpu"
+}
