@@ -182,7 +182,29 @@ python scripts/check_dataset.py --root data/xarm7_pick_cube
 python scripts/visualize_dataset.py --root data/xarm7_pick_cube
 ```
 
+Puis préparer une copie propre pour l'entraînement (voir la section suivante) :
+
+```bash
+python scripts/clean_dataset.py --root data/xarm7_pick_cube
+```
+
 Le dataset a exactement le même format que celui du Panda (`observation.images.front`, `observation.images.wrist`, `observation.state` à 18 valeurs, `action` à 4 valeurs). L'épisode se termine automatiquement en succès dès que le cube est soulevé de 10 cm (même règle que gym-hil). Pour saisir le cube, descendre la pince jusqu'en bas (elle s'arrête à 1 cm de la table), puis fermer.
+
+### Préparer un dataset pour l'entraînement
+
+L'enregistreur de LeRobot est prévu pour l'apprentissage par renforcement. Il ajoute toujours des colonnes de récompense et ne nomme pas les 18 valeurs de l'état. `scripts/clean_dataset.py` écrit une **nouvelle** copie, `data/<nom>_clean/`, sans jamais modifier l'enregistrement d'origine. Dans cette copie :
+
+- les épisodes ratés sont retirés : terminés sans succès, ou de moins de 10 images (1 s), ce qui correspond à un appui accidentel sur Entrée ;
+- chaque rejet est noté, avec sa raison, dans `cleaning_report.json` ;
+- les colonnes `next.reward`, `next.done` et `complementary_info.discrete_penalty` sont supprimées (un VLA ne les utilise pas) ;
+- `observation.state` reçoit des noms (`joint1_pos` … `joint7_pos`, `joint1_vel` … `joint7_vel`, `gripper_cmd`, `tcp_x`, `tcp_y`, `tcp_z`) et `robot_type` vaut `xarm7`.
+
+```bash
+python scripts/clean_dataset.py --root data/xarm7_pick_cube
+python scripts/check_dataset.py --root data/xarm7_pick_cube_clean
+```
+
+Options : `--robot-type panda` pour un dataset Panda, `--min-frames N` pour changer la durée minimale, `--keep-failures` pour tout garder.
 
 ## Organisation du dépôt
 

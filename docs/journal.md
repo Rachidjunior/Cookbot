@@ -44,6 +44,7 @@ Scène MuJoCo  →  Téléopération clavier  →  Enregistrement LeRobot  →  
 | 5. Environnement gym xArm7 | 2026-12-08 | fait |
 | 6. Enregistrement de 5 démonstrations xArm7 | 2026-12-10 | fait |
 | 7. Mise en ligne sur GitHub (branche `TEST1`, pull request #1) | 2026-12-10 | en relecture |
+| 8. Nettoyage des datasets avant l'entraînement | 2026-12-16 | fait, à valider avec Emmanuel |
 
 ---
 
@@ -196,3 +197,27 @@ Scène MuJoCo  →  Téléopération clavier  →  Enregistrement LeRobot  →  
 - **Clavier ou manette** (étude d'Aurélien) : le clavier suffit pour attraper un cube, mais il sera limité pour les trois gestes.
 - **Format des données** à fixer et à consigner dans `docs/data_format.md`.
 - **Prochaine étape technique** : la scène « verser » (table, récipient, bol, petites capsules, 2 caméras).
+
+---
+
+## 2026-12-16 — Nettoyage des datasets avant l'entraînement
+
+**Objectif** : produire des datasets propres, qui se décrivent eux-mêmes et ne contiennent que des démonstrations réussies.
+
+**Ce qui a été fait**
+- Script qui écrit une **copie** nettoyée d'un dataset enregistré. L'original n'est jamais modifié.
+- Épisodes rejetés :
+  - terminés sans succès (Échap, temps écoulé, cube poussé hors de la zone) ;
+  - de moins de 10 images. Pour gym-hil, appuyer sur Entrée vaut un succès : un « succès » de 4 images est un appui accidentel, pas une démonstration.
+- Chaque rejet est tracé avec sa raison dans `cleaning_report.json` (critère « rejets tracés »).
+- Colonnes d'apprentissage par renforcement supprimées : `next.reward`, `next.done`, `complementary_info.discrete_penalty`.
+- Noms donnés aux 18 valeurs de `observation.state`, et `robot_type` renseigné.
+
+**Fichiers** : `scripts/clean_dataset.py`, `docs/installation.md` (section « Préparer un dataset pour l'entraînement »).
+
+**Résultat**
+- `data/xarm7_pick_cube_clean` : 5 épisodes et 502 images conservés, 0 rejet. Il est rechargé sans erreur par `LeRobotDataset` et `check_dataset.py`.
+- Test sur un ancien essai Panda : 4 rejets sur 5 (échecs), tous tracés. Le seul « succès », de 4 images, est aussi rejeté.
+
+**Reste à faire / à discuter**
+- **Avec Emmanuel** : valider ce format nettoyé (colonnes supprimées, noms de l'état) avant la vraie collecte.
